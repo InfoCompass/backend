@@ -237,6 +237,8 @@ if(config.ai){
 											return
 										}
 
+										if(data.error) res.status(500).send(data.error)
+
 										try{
 											const { outputs, ...dataMeta } = data
 											const entry			= outputs.entry
