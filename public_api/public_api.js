@@ -171,7 +171,7 @@ if(config.bfz){
 																				headers,	
 																				body:	JSON.stringify({
 																					inputs,
-																					user: 			platformName,
+																					user: 			"BfZ",
 																					response_mode: 	"blocking",
 																				})
 																			}
