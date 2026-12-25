@@ -193,24 +193,15 @@ if(config.bfz){
 
 										const data					=	result.data
 
-										if(!data || !data.outputs){
-											res.status(500).send(`No data/outputs in respose: ${data}`)
+										if(!data || !data.outputs || data.outputs.result){
+											res.status(500).send(`No data/outputs/result in respose: ${data}`)
 											return
 										}
 
-										const outputs				=	data.outputs
-
-										const newDescription		= 	outputs.description
-										const notes					=	outputs.notes
-
-
-										if(!newDescription){
-											res.status(500).send(`No data in respose. Notes: ${notes}`)
-											return
-										}
-
+										const payload				=	JSON.parse(data.outputs.result)
+										
 										res.setHeader('Content-Type', 'application/json; charset=utf-8')
-										res.status(200).send(JSON.stringify(outputs))
+										res.status(200).send(JSON.stringify(payload))
 									}))
 }
 
