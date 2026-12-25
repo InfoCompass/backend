@@ -145,6 +145,9 @@ if(config.bfz){
 	const difyApiKey		= config.bfz.difyApiKey	
 	const difyApiEndpoint	= config.bfz.difyApiEndpoint
 
+	if(!difyApiKey) throw "Missing: config.bfz.difyApiKey"
+	if(!difyApiEndpoint) throw "Missing: config.bfz.difyApiEndpoint"
+
 	app.post('/description'	,		jsonParser,
 									handle( async (req, res) => {
 										const originalDescription 	= 	req.body.description
