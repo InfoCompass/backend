@@ -150,7 +150,11 @@ if(config.bfz){
 
 	app.post('/description'	,		jsonParser,
 									handle( async (req, res) => {
-										const originalDescription 	= 	req.body.description
+										const originalDescription 	= 	(req.body.description || "").trim()
+
+										if(!originalDescription){
+											res.status(400).send("Missing: .description")
+										}
 
 										const url					= 	`${difyApiEndpoint}/workflows/run`
 										const headers				= 	{
