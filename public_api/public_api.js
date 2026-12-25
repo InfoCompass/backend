@@ -187,10 +187,11 @@ if(config.bfz){
 
 										console.log({result})
 
-										if(result.status && result.status > 299){
+										if(response.status && response.status > 299){
 											res.status(result.status).send(result.message)
 											return
 										}
+										
 										const newDescription		= 	result.description
 										const notes					=	result.notes
 
@@ -260,16 +261,16 @@ if(config.ai){
 											return
 										}
 
-										const inputs			= 	{ 
-																		freeTextData, 
-																		document: doc,
-																		audience, 
-																		jsonSchemaUrl, 
-																		tagsUrl, 
-																		platformName, 
-																		platformUrl 
-																	}
-										const url				= 	`${difyApiEndpoint}/workflows/run`
+										const inputs	= 	{ 
+																	freeTextData, 
+																	document: doc,
+																	audience, 
+																	jsonSchemaUrl, 
+																	tagsUrl, 
+																	platformName, 
+																	platformUrl 
+																}
+										const url		= 	`${difyApiEndpoint}/workflows/run`
 
 										const response	=	await fetch( url, {
 																method: "POST",
@@ -284,18 +285,16 @@ if(config.ai){
 																})
 															})
 
-										const json		=	await response.json()
-
-
-										const { data, ...meta} = json
-
-										console.log({json})
-
-										if(json.status && json.status > 299){
+										if(response.status && response.status > 299){
 											res.status(json.status).send(json.message)
 											return
 										}
 
+										const json		=	await response.json()
+
+										const { data, ...meta} = json
+
+										console.log({json})
 
 										if(!data){
 											res.status(500).send("No data in respose.")
