@@ -193,8 +193,10 @@ if(config.bfz){
 
 										const data					=	result.data
 
+										console.log({result})
+
 										if(!data || !data.outputs || data.outputs){
-											res.status(500).send(`No data/outputs/result in respose: ${data}`)
+											res.status(500).send(`No data/outputs/result in response: ${data}`)
 											return
 										}
 
