@@ -15,6 +15,7 @@ import	FormData 						from 'form-data'
 import	icUtils							from '../ic-utils.js'
 import	path							from 'path'
 import	bodyParser 						from 'body-parser'
+import { notEqual } from 'assert'
 
 const { mailToAdmin }	=	icUtils
 
@@ -139,6 +140,61 @@ app.get('/geo-guess',				handle( async( req, res) => {
 												)
 
 									}))
+
+if(config.bfz){
+	const difyApiKey		= config.bfz.difyApiKey	
+	const difyApiEndpoint	= config.bfz.difyApiEndpoint
+
+	app.post('/description'	,		jsonParser,
+									handle( async (req, res) => {
+										const originalDescription 	= 	req.body.description
+
+										const url					= 	`${difyApiEndpoint}/workflows/run`
+										const headers				= 	{
+																			'Authorization': `Bearer ${difyApiKey}`,
+																			"Content-Type": "application/json"
+																		}
+
+										const inputs				=	{																		
+																			originalDescription
+																		}	
+
+										const user					=	"BfZ"				
+
+										const response 				= 	await fetch(
+																			url,
+																			{
+																				method: "POST",
+																				headers,	
+																				body:	JSON.stringify({
+																					inputs,
+																					user: 			platformName,
+																					response_mode: 	"blocking",
+																				})
+																			}
+																		)
+
+										const result				=	await response.json()
+
+										console.log({result})
+
+										if(result.status && result.status > 299){
+											res.status(result.status).send(result.message)
+											return
+										}
+										const newDescription		= 	result.description
+										const notes					=	result.notes
+
+
+										if(!newDescription){
+											res.status(500).send(`No data in respose. Notes: ${notes}`)
+											return
+										}
+
+										res.setHeader('Content-Type', 'application/json; charset=utf-8')
+										res.status(200).send(JSON.stringify(result))
+									}))
+}
 
 if(config.ai){
 
@@ -265,6 +321,7 @@ if(config.ai){
 
 
 									}))
+
 }
 
 if(voiceReaderConfig){
