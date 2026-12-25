@@ -156,6 +156,7 @@ if(config.bfz){
 
 										if(!originalDescription){
 											res.status(400).send("Missing from body: .description")
+											return
 										}
 
 										const url					= 	`${difyApiEndpoint}/workflows/run`
@@ -183,17 +184,24 @@ if(config.bfz){
 																			}
 																		)
 
-										const result				=	await response.json()
-
-										console.log({result})
-
 										if(response.status && response.status > 299){
 											res.status(result.status).send(result.message)
 											return
 										}
-										
-										const newDescription		= 	result.description
-										const notes					=	result.notes
+
+										const result				=	await response.json()
+
+										const data					=	result.data
+
+										if(!data || !data.outputs){
+											res.status(500).send(`No data/outputs in respose: ${data}`)
+											return
+										}
+
+										const outputs				=	data.outputs
+
+										const newDescription		= 	outputs.description
+										const notes					=	outputs.notes
 
 
 										if(!newDescription){
@@ -202,7 +210,7 @@ if(config.bfz){
 										}
 
 										res.setHeader('Content-Type', 'application/json; charset=utf-8')
-										res.status(200).send(JSON.stringify(result))
+										res.status(200).send(JSON.stringify(outputs))
 									}))
 }
 
