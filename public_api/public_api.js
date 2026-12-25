@@ -193,7 +193,7 @@ if(config.bfz){
 
 										console.dir({data})
 
-										if(!data || !data.outputs || data.outputs){
+										if(!data || !data.outputs){
 											res.status(500).send(`No data/outputs/result in response: ${data}`)
 											return
 										}
