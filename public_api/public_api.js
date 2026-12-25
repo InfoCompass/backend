@@ -152,8 +152,6 @@ if(config.bfz){
 									handle( async (req, res) => {
 										const originalDescription 	= 	(req.body.description || "").trim()
 
-										console.log("BODY:", req.body)
-
 										if(!originalDescription){
 											res.status(400).send("Missing from body: .description")
 											return
@@ -193,7 +191,7 @@ if(config.bfz){
 
 										const data					=	result.data
 
-										console.log({result})
+										console.dir({data})
 
 										if(!data || !data.outputs || data.outputs){
 											res.status(500).send(`No data/outputs/result in response: ${data}`)
