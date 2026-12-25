@@ -152,8 +152,10 @@ if(config.bfz){
 									handle( async (req, res) => {
 										const originalDescription 	= 	(req.body.description || "").trim()
 
+										console.log("BODY:", req.body)
+
 										if(!originalDescription){
-											res.status(400).send("Missing: .description")
+											res.status(400).send("Missing from body: .description")
 										}
 
 										const url					= 	`${difyApiEndpoint}/workflows/run`
