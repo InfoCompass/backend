@@ -193,15 +193,13 @@ if(config.bfz){
 
 										const data					=	result.data
 
-										if(!data || !data.outputs || data.outputs.result){
+										if(!data || !data.outputs || data.outputs){
 											res.status(500).send(`No data/outputs/result in respose: ${data}`)
 											return
 										}
 
-										const payload				=	JSON.parse(data.outputs.result)
-										
 										res.setHeader('Content-Type', 'application/json; charset=utf-8')
-										res.status(200).send(JSON.stringify(payload))
+										res.status(200).send(JSON.stringify(data.outputs))
 									}))
 }
 
